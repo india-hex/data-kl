@@ -1,0 +1,839 @@
+{
+ "election": "kl_ge2024",
+ "format": {
+  "version": 2,
+  "min_share": 0.002,
+  "endianness": "little",
+  "compression": "gzip per file",
+  "cells": "int32 row0, int32 col0, uint32 n; uint16[n] row-row0; uint16[n] col-col0; float32[n] electors with a polling location; uint16[n] kept share*65535",
+  "split": "uint32 m; m x (uint16 loc, uint32 count), loc ascending; zigzag-varint pixel-index deltas per location (first absolute); uint16 share*65535 per row; float32[m] exact location electors",
+  "geometry": "GHSL global grid, Mollweide sphere R=6378137: x = -18041000 + col*100 (west edge), y = 9000000 - row*100 (north edge), cell 100 m; inverse: th = asin(y/(sqrt2 R)), lat = asin((2th + sin 2th)/pi), lon = pi x / (2 sqrt2 R cos th)",
+  "loc": "booth-layer location index (tile field loc; catchment uid // 2)",
+  "electors": "bcpipe allocation flows (electors; votes-scaled booth electors where no roll exists)",
+  "acs": "ACs with published catchments only (no files for spread or withheld ACs)"
+ },
+ "acs": {
+  "1": {
+   "pixels": 27400,
+   "rows": 54933,
+   "locations": 114,
+   "bytes": 189732
+  },
+  "2": {
+   "pixels": 22106,
+   "rows": 31131,
+   "locations": 92,
+   "bytes": 136902
+  },
+  "3": {
+   "pixels": 26005,
+   "rows": 43030,
+   "locations": 90,
+   "bytes": 149487
+  },
+  "4": {
+   "pixels": 22279,
+   "rows": 47984,
+   "locations": 107,
+   "bytes": 158583
+  },
+  "5": {
+   "pixels": 14918,
+   "rows": 36791,
+   "locations": 130,
+   "bytes": 122028
+  },
+  "6": {
+   "pixels": 17336,
+   "rows": 34021,
+   "locations": 80,
+   "bytes": 119671
+  },
+  "7": {
+   "pixels": 12956,
+   "rows": 20119,
+   "locations": 91,
+   "bytes": 82620
+  },
+  "8": {
+   "pixels": 18019,
+   "rows": 31818,
+   "locations": 87,
+   "bytes": 115529
+  },
+  "9": {
+   "pixels": 22832,
+   "rows": 41547,
+   "locations": 94,
+   "bytes": 144476
+  },
+  "10": {
+   "pixels": 6291,
+   "rows": 11308,
+   "locations": 65,
+   "bytes": 47679
+  },
+  "11": {
+   "pixels": 7627,
+   "rows": 14977,
+   "locations": 85,
+   "bytes": 62792
+  },
+  "12": {
+   "pixels": 9855,
+   "rows": 16529,
+   "locations": 64,
+   "bytes": 65094
+  },
+  "13": {
+   "pixels": 6309,
+   "rows": 15217,
+   "locations": 106,
+   "bytes": 62878
+  },
+  "14": {
+   "pixels": 9707,
+   "rows": 20165,
+   "locations": 110,
+   "bytes": 76064
+  },
+  "15": {
+   "pixels": 15099,
+   "rows": 30965,
+   "locations": 103,
+   "bytes": 108963
+  },
+  "16": {
+   "pixels": 16015,
+   "rows": 22982,
+   "locations": 86,
+   "bytes": 86958
+  },
+  "17": {
+   "pixels": 27520,
+   "rows": 41999,
+   "locations": 112,
+   "bytes": 149364
+  },
+  "18": {
+   "pixels": 31117,
+   "rows": 43741,
+   "locations": 110,
+   "bytes": 156318
+  },
+  "19": {
+   "pixels": 24131,
+   "rows": 36271,
+   "locations": 118,
+   "bytes": 136774
+  },
+  "20": {
+   "pixels": 5983,
+   "rows": 12842,
+   "locations": 67,
+   "bytes": 54303
+  },
+  "21": {
+   "pixels": 9952,
+   "rows": 16575,
+   "locations": 59,
+   "bytes": 62196
+  },
+  "22": {
+   "pixels": 10663,
+   "rows": 21369,
+   "locations": 91,
+   "bytes": 77923
+  },
+  "23": {
+   "pixels": 6547,
+   "rows": 14342,
+   "locations": 80,
+   "bytes": 59757
+  },
+  "24": {
+   "pixels": 10382,
+   "rows": 16394,
+   "locations": 92,
+   "bytes": 63890
+  },
+  "25": {
+   "pixels": 8178,
+   "rows": 17137,
+   "locations": 110,
+   "bytes": 64376
+  },
+  "26": {
+   "pixels": 6486,
+   "rows": 14226,
+   "locations": 70,
+   "bytes": 58642
+  },
+  "27": {
+   "pixels": 5413,
+   "rows": 11697,
+   "locations": 52,
+   "bytes": 48511
+  },
+  "28": {
+   "pixels": 2700,
+   "rows": 6586,
+   "locations": 60,
+   "bytes": 27441
+  },
+  "29": {
+   "pixels": 4965,
+   "rows": 10354,
+   "locations": 69,
+   "bytes": 45124
+  },
+  "30": {
+   "pixels": 9371,
+   "rows": 16005,
+   "locations": 62,
+   "bytes": 60337
+  },
+  "31": {
+   "pixels": 8308,
+   "rows": 23705,
+   "locations": 73,
+   "bytes": 77058
+  },
+  "32": {
+   "pixels": 13215,
+   "rows": 26634,
+   "locations": 86,
+   "bytes": 96088
+  },
+  "33": {
+   "pixels": 10577,
+   "rows": 20257,
+   "locations": 111,
+   "bytes": 78167
+  },
+  "34": {
+   "pixels": 11147,
+   "rows": 19465,
+   "locations": 97,
+   "bytes": 78002
+  },
+  "35": {
+   "pixels": 16708,
+   "rows": 32040,
+   "locations": 94,
+   "bytes": 113340
+  },
+  "36": {
+   "pixels": 14917,
+   "rows": 54076,
+   "locations": 68,
+   "bytes": 154712
+  },
+  "37": {
+   "pixels": 17933,
+   "rows": 33048,
+   "locations": 88,
+   "bytes": 137179
+  },
+  "38": {
+   "pixels": 13293,
+   "rows": 27258,
+   "locations": 105,
+   "bytes": 102941
+  },
+  "39": {
+   "pixels": 13427,
+   "rows": 22470,
+   "locations": 88,
+   "bytes": 88118
+  },
+  "40": {
+   "pixels": 12305,
+   "rows": 21665,
+   "locations": 82,
+   "bytes": 95733
+  },
+  "41": {
+   "pixels": 8157,
+   "rows": 16709,
+   "locations": 93,
+   "bytes": 72826
+  },
+  "42": {
+   "pixels": 9600,
+   "rows": 15819,
+   "locations": 85,
+   "bytes": 72491
+  },
+  "43": {
+   "pixels": 7240,
+   "rows": 13416,
+   "locations": 77,
+   "bytes": 60602
+  },
+  "44": {
+   "pixels": 6382,
+   "rows": 10853,
+   "locations": 74,
+   "bytes": 50812
+  },
+  "45": {
+   "pixels": 9875,
+   "rows": 17586,
+   "locations": 91,
+   "bytes": 68345
+  },
+  "46": {
+   "pixels": 13059,
+   "rows": 20517,
+   "locations": 100,
+   "bytes": 82367
+  },
+  "47": {
+   "pixels": 8339,
+   "rows": 21458,
+   "locations": 57,
+   "bytes": 73753
+  },
+  "48": {
+   "pixels": 7575,
+   "rows": 15457,
+   "locations": 55,
+   "bytes": 56876
+  },
+  "49": {
+   "pixels": 12276,
+   "rows": 25035,
+   "locations": 65,
+   "bytes": 87754
+  },
+  "50": {
+   "pixels": 12480,
+   "rows": 21175,
+   "locations": 93,
+   "bytes": 81693
+  },
+  "51": {
+   "pixels": 14508,
+   "rows": 22159,
+   "locations": 80,
+   "bytes": 84935
+  },
+  "52": {
+   "pixels": 16123,
+   "rows": 28475,
+   "locations": 104,
+   "bytes": 104053
+  },
+  "53": {
+   "pixels": 13353,
+   "rows": 21019,
+   "locations": 76,
+   "bytes": 95397
+  },
+  "54": {
+   "pixels": 17191,
+   "rows": 32677,
+   "locations": 91,
+   "bytes": 116208
+  },
+  "55": {
+   "pixels": 15300,
+   "rows": 23482,
+   "locations": 90,
+   "bytes": 93984
+  },
+  "56": {
+   "pixels": 7073,
+   "rows": 13672,
+   "locations": 71,
+   "bytes": 55944
+  },
+  "57": {
+   "pixels": 13604,
+   "rows": 18624,
+   "locations": 64,
+   "bytes": 87056
+  },
+  "58": {
+   "pixels": 21129,
+   "rows": 35429,
+   "locations": 82,
+   "bytes": 153852
+  },
+  "59": {
+   "pixels": 16332,
+   "rows": 20596,
+   "locations": 61,
+   "bytes": 79304
+  },
+  "60": {
+   "pixels": 13653,
+   "rows": 22777,
+   "locations": 75,
+   "bytes": 85991
+  },
+  "61": {
+   "pixels": 15079,
+   "rows": 24131,
+   "locations": 76,
+   "bytes": 91372
+  },
+  "62": {
+   "pixels": 11965,
+   "rows": 18253,
+   "locations": 78,
+   "bytes": 72406
+  },
+  "63": {
+   "pixels": 8564,
+   "rows": 17208,
+   "locations": 108,
+   "bytes": 67627
+  },
+  "64": {
+   "pixels": 10965,
+   "rows": 19294,
+   "locations": 104,
+   "bytes": 81155
+  },
+  "65": {
+   "pixels": 12491,
+   "rows": 22365,
+   "locations": 95,
+   "bytes": 88820
+  },
+  "66": {
+   "pixels": 12852,
+   "rows": 21754,
+   "locations": 77,
+   "bytes": 83563
+  },
+  "67": {
+   "pixels": 6235,
+   "rows": 14369,
+   "locations": 60,
+   "bytes": 59189
+  },
+  "68": {
+   "pixels": 10153,
+   "rows": 18746,
+   "locations": 54,
+   "bytes": 74651
+  },
+  "69": {
+   "pixels": 8121,
+   "rows": 16074,
+   "locations": 75,
+   "bytes": 61884
+  },
+  "70": {
+   "pixels": 13570,
+   "rows": 20498,
+   "locations": 88,
+   "bytes": 85100
+  },
+  "71": {
+   "pixels": 13153,
+   "rows": 21480,
+   "locations": 91,
+   "bytes": 86419
+  },
+  "72": {
+   "pixels": 15980,
+   "rows": 30120,
+   "locations": 101,
+   "bytes": 113684
+  },
+  "73": {
+   "pixels": 12973,
+   "rows": 20624,
+   "locations": 101,
+   "bytes": 93928
+  },
+  "74": {
+   "pixels": 19239,
+   "rows": 29274,
+   "locations": 98,
+   "bytes": 126931
+  },
+  "76": {
+   "pixels": 11199,
+   "rows": 21348,
+   "locations": 71,
+   "bytes": 90234
+  },
+  "77": {
+   "pixels": 10517,
+   "rows": 27468,
+   "locations": 60,
+   "bytes": 99151
+  },
+  "78": {
+   "pixels": 7364,
+   "rows": 16300,
+   "locations": 97,
+   "bytes": 63172
+  },
+  "79": {
+   "pixels": 5170,
+   "rows": 10219,
+   "locations": 62,
+   "bytes": 42885
+  },
+  "80": {
+   "pixels": 4424,
+   "rows": 10819,
+   "locations": 53,
+   "bytes": 42111
+  },
+  "82": {
+   "pixels": 2442,
+   "rows": 5536,
+   "locations": 40,
+   "bytes": 23669
+  },
+  "83": {
+   "pixels": 5032,
+   "rows": 10435,
+   "locations": 50,
+   "bytes": 44231
+  },
+  "84": {
+   "pixels": 21136,
+   "rows": 36055,
+   "locations": 119,
+   "bytes": 151183
+  },
+  "85": {
+   "pixels": 23149,
+   "rows": 36315,
+   "locations": 97,
+   "bytes": 156171
+  },
+  "86": {
+   "pixels": 22354,
+   "rows": 36642,
+   "locations": 101,
+   "bytes": 136808
+  },
+  "87": {
+   "pixels": 18514,
+   "rows": 31915,
+   "locations": 107,
+   "bytes": 118734
+  },
+  "88": {
+   "pixels": 18986,
+   "rows": 32515,
+   "locations": 124,
+   "bytes": 125480
+  },
+  "89": {
+   "pixels": 21733,
+   "rows": 30382,
+   "locations": 108,
+   "bytes": 113576
+  },
+  "91": {
+   "pixels": 23326,
+   "rows": 56194,
+   "locations": 105,
+   "bytes": 180253
+  },
+  "92": {
+   "pixels": 19026,
+   "rows": 31871,
+   "locations": 130,
+   "bytes": 124448
+  },
+  "93": {
+   "pixels": 22071,
+   "rows": 33802,
+   "locations": 109,
+   "bytes": 125797
+  },
+  "94": {
+   "pixels": 21230,
+   "rows": 29403,
+   "locations": 93,
+   "bytes": 112600
+  },
+  "95": {
+   "pixels": 10263,
+   "rows": 16771,
+   "locations": 78,
+   "bytes": 64916
+  },
+  "96": {
+   "pixels": 10550,
+   "rows": 17101,
+   "locations": 75,
+   "bytes": 69685
+  },
+  "97": {
+   "pixels": 8100,
+   "rows": 15121,
+   "locations": 78,
+   "bytes": 65308
+  },
+  "98": {
+   "pixels": 17457,
+   "rows": 27223,
+   "locations": 84,
+   "bytes": 119624
+  },
+  "99": {
+   "pixels": 8285,
+   "rows": 13931,
+   "locations": 66,
+   "bytes": 60438
+  },
+  "100": {
+   "pixels": 22275,
+   "rows": 39400,
+   "locations": 106,
+   "bytes": 165075
+  },
+  "101": {
+   "pixels": 14448,
+   "rows": 23631,
+   "locations": 113,
+   "bytes": 90885
+  },
+  "102": {
+   "pixels": 9625,
+   "rows": 17640,
+   "locations": 86,
+   "bytes": 77019
+  },
+  "103": {
+   "pixels": 11838,
+   "rows": 21125,
+   "locations": 92,
+   "bytes": 91712
+  },
+  "104": {
+   "pixels": 7893,
+   "rows": 16778,
+   "locations": 79,
+   "bytes": 66592
+  },
+  "105": {
+   "pixels": 5471,
+   "rows": 11365,
+   "locations": 68,
+   "bytes": 47245
+  },
+  "106": {
+   "pixels": 13006,
+   "rows": 18643,
+   "locations": 96,
+   "bytes": 77912
+  },
+  "107": {
+   "pixels": 10425,
+   "rows": 22087,
+   "locations": 114,
+   "bytes": 84375
+  },
+  "108": {
+   "pixels": 10807,
+   "rows": 18139,
+   "locations": 86,
+   "bytes": 75510
+  },
+  "109": {
+   "pixels": 12681,
+   "rows": 22118,
+   "locations": 99,
+   "bytes": 88424
+  },
+  "110": {
+   "pixels": 13208,
+   "rows": 22128,
+   "locations": 95,
+   "bytes": 91910
+  },
+  "111": {
+   "pixels": 16096,
+   "rows": 29290,
+   "locations": 123,
+   "bytes": 113653
+  },
+  "112": {
+   "pixels": 21142,
+   "rows": 32498,
+   "locations": 134,
+   "bytes": 150466
+  },
+  "113": {
+   "pixels": 19190,
+   "rows": 33076,
+   "locations": 131,
+   "bytes": 131364
+  },
+  "114": {
+   "pixels": 19232,
+   "rows": 34260,
+   "locations": 132,
+   "bytes": 150484
+  },
+  "115": {
+   "pixels": 14834,
+   "rows": 32832,
+   "locations": 101,
+   "bytes": 117460
+  },
+  "116": {
+   "pixels": 9610,
+   "rows": 16362,
+   "locations": 65,
+   "bytes": 66720
+  },
+  "117": {
+   "pixels": 6012,
+   "rows": 9302,
+   "locations": 39,
+   "bytes": 41811
+  },
+  "118": {
+   "pixels": 11270,
+   "rows": 25714,
+   "locations": 96,
+   "bytes": 92781
+  },
+  "119": {
+   "pixels": 15075,
+   "rows": 26163,
+   "locations": 95,
+   "bytes": 98446
+  },
+  "120": {
+   "pixels": 13067,
+   "rows": 22421,
+   "locations": 99,
+   "bytes": 87317
+  },
+  "121": {
+   "pixels": 14068,
+   "rows": 29484,
+   "locations": 71,
+   "bytes": 102315
+  },
+  "122": {
+   "pixels": 14915,
+   "rows": 24440,
+   "locations": 81,
+   "bytes": 93231
+  },
+  "123": {
+   "pixels": 9659,
+   "rows": 17778,
+   "locations": 88,
+   "bytes": 72070
+  },
+  "124": {
+   "pixels": 4134,
+   "rows": 9834,
+   "locations": 71,
+   "bytes": 39645
+  },
+  "125": {
+   "pixels": 4266,
+   "rows": 8626,
+   "locations": 56,
+   "bytes": 37216
+  },
+  "126": {
+   "pixels": 10995,
+   "rows": 16285,
+   "locations": 68,
+   "bytes": 68889
+  },
+  "127": {
+   "pixels": 10085,
+   "rows": 20704,
+   "locations": 118,
+   "bytes": 80374
+  },
+  "128": {
+   "pixels": 13058,
+   "rows": 31245,
+   "locations": 121,
+   "bytes": 111800
+  },
+  "129": {
+   "pixels": 8906,
+   "rows": 20572,
+   "locations": 107,
+   "bytes": 78106
+  },
+  "130": {
+   "pixels": 10658,
+   "rows": 31923,
+   "locations": 110,
+   "bytes": 115542
+  },
+  "131": {
+   "pixels": 11632,
+   "rows": 21523,
+   "locations": 110,
+   "bytes": 82238
+  },
+  "132": {
+   "pixels": 8296,
+   "rows": 15247,
+   "locations": 68,
+   "bytes": 66117
+  },
+  "133": {
+   "pixels": 3352,
+   "rows": 8448,
+   "locations": 56,
+   "bytes": 32956
+  },
+  "134": {
+   "pixels": 3995,
+   "rows": 15112,
+   "locations": 69,
+   "bytes": 51267
+  },
+  "135": {
+   "pixels": 3305,
+   "rows": 11335,
+   "locations": 78,
+   "bytes": 41063
+  },
+  "136": {
+   "pixels": 11691,
+   "rows": 29752,
+   "locations": 115,
+   "bytes": 114452
+  },
+  "137": {
+   "pixels": 10294,
+   "rows": 23521,
+   "locations": 111,
+   "bytes": 97481
+  },
+  "138": {
+   "pixels": 8526,
+   "rows": 19309,
+   "locations": 96,
+   "bytes": 71898
+  },
+  "139": {
+   "pixels": 6470,
+   "rows": 17594,
+   "locations": 108,
+   "bytes": 69723
+  },
+  "140": {
+   "pixels": 7053,
+   "rows": 14723,
+   "locations": 96,
+   "bytes": 65820
+  }
+ }
+}
